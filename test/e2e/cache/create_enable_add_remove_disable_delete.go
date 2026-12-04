@@ -41,23 +41,23 @@ var _ = Describe("Registry Cache Extension Tests", Label("cache"), Ordered, func
 		common.VerifyRegistryCache(ctx, f.Logger, f.ShootFramework.ShootClient, common.GithubRegistryJitesoftAlpine3188Image, common.AlpinePodMutateFn)
 	}, SpecTimeout(12*time.Minute))
 
-	It("should add the registry.gitlab.com upstream to the registry-cache extension", func(ctx SpecContext) {
+	It("should add the quay.io upstream to the registry-cache extension", func(ctx SpecContext) {
 		size := resource.MustParse("2Gi")
 		Expect(f.UpdateShoot(ctx, f.Shoot, func(shoot *gardencorev1beta1.Shoot) error {
 			common.AddOrUpdateRegistryCacheExtension(shoot, []v1alpha3.RegistryCache{
 				{Upstream: "ghcr.io", Volume: &v1alpha3.Volume{Size: &size}},
-				{Upstream: "registry.gitlab.com", Volume: &v1alpha3.Volume{Size: &size}},
+				{Upstream: "quay.io", Volume: &v1alpha3.Volume{Size: &size}},
 			})
 
 			return nil
 		})).To(Succeed())
 	}, SpecTimeout(10*time.Minute))
 
-	It("[registry.gitlab.com] should verify registry-cache works", func(ctx SpecContext) {
-		common.VerifyRegistryCache(ctx, f.Logger, f.ShootFramework.ShootClient, common.GitlabRegistryJitesoftAlpine31710Image, common.AlpinePodMutateFn)
+	It("[quay.io] should verify registry-cache works", func(ctx SpecContext) {
+		common.VerifyRegistryCache(ctx, f.Logger, f.ShootFramework.ShootClient, common.QuayRegistryJitesoftAlpine31710Image, common.AlpinePodMutateFn)
 	}, SpecTimeout(12*time.Minute))
 
-	It("should remove the registry.gitlab.com upstream from the registry-cache extension", func(ctx SpecContext) {
+	It("should remove the quay.io upstream from the registry-cache extension", func(ctx SpecContext) {
 		size := resource.MustParse("2Gi")
 		Expect(f.UpdateShoot(ctx, f.Shoot, func(shoot *gardencorev1beta1.Shoot) error {
 			common.AddOrUpdateRegistryCacheExtension(shoot, []v1alpha3.RegistryCache{
@@ -68,8 +68,8 @@ var _ = Describe("Registry Cache Extension Tests", Label("cache"), Ordered, func
 		})).To(Succeed())
 	}, SpecTimeout(10*time.Minute))
 
-	It("[registry.gitlab.com] should verify registry configuration is removed", func(ctx SpecContext) {
-		common.VerifyHostsTOMLFilesDeletedForAllNodes(ctx, f.Logger, f.ShootFramework.ShootClient, []string{"registry.gitlab.com"})
+	It("[quay.io] should verify registry configuration is removed", func(ctx SpecContext) {
+		common.VerifyHostsTOMLFilesDeletedForAllNodes(ctx, f.Logger, f.ShootFramework.ShootClient, []string{"quay.io"})
 	}, SpecTimeout(2*time.Minute))
 
 	It("should disable the registry-cache extension", func(ctx SpecContext) {
