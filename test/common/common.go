@@ -33,8 +33,12 @@ import (
 const (
 	// For the e2e tests don't use images from the following upstreams:
 	// - docker.io: DockerHub has rate limiting for anonymous users.
-	// - gcr.io, registry.k8s.io, quay.io, europe-docker.pkg.dev: These are all registries used in the Gardener's local setup. Avoid using them to do not have conflicts with provider-local in some corner cases.
 	// - Amazon ECR: The Distribution project does not support image pulls from Amazon ECR. Ref https://github.com/distribution/distribution/issues/4383.
+	// - registry.gitlab.com: Since Distribution v3.1.3, pull-through caches require the Bearer token realm to have the same hostname as the upstream. registry.gitlab.com uses the token realm https://gitlab.com/jwt/auth, so image pulls from it fail.
+	//
+	// For the e2e tests prefer avoiding images from the following upstreams:
+	// - gcr.io, registry.k8s.io, quay.io, europe-docker.pkg.dev: These are all registries used in the Gardener's local setup. Using them may cause conflicts with provider-local in some corner cases.
+	//   If they are used, use only images that are not used in the Gardener's local setup.
 
 	// GithubRegistryJitesoftAlpine31511Image is the ghcr.io/jitesoft/alpine:3.15.11 image.
 	GithubRegistryJitesoftAlpine31511Image = "ghcr.io/jitesoft/alpine:3.15.11"
