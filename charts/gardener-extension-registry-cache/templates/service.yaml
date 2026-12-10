@@ -4,8 +4,8 @@ metadata:
   name: gardener-extension-registry-cache
   namespace: {{ .Release.Namespace }}
   annotations:
-    networking.resources.gardener.cloud/from-world-to-ports: '[{"protocol":"TCP","port":{{ .Values.webhookConfig.serverPort }}}]'
-    networking.resources.gardener.cloud/from-all-seed-scrape-targets-allowed-ports: '[{"port":{{ .Values.metrics.port }},"protocol":"TCP"}]'
+    networking.resources.gardener.cloud/from-world-to-ports: '[{"protocol":"TCP","port":{{ tpl .Values.webhookConfig.serverPort . }}}]'
+    networking.resources.gardener.cloud/from-all-seed-scrape-targets-allowed-ports: '[{"port":{{ tpl .Values.metrics.port . }},"protocol":"TCP"}]'
     networking.resources.gardener.cloud/namespace-selectors: '[{"matchLabels":{"kubernetes.io/metadata.name":"garden"}}]'
     networking.resources.gardener.cloud/pod-label-selector-namespace-alias: extensions
   labels:
@@ -20,10 +20,10 @@ spec:
   ports:
 {{- if .Values.metrics.enableScraping }}
   - name: metrics
-    port: {{ .Values.metrics.port }}
+    port: {{ tpl .Values.metrics.port . }}
     protocol: TCP
 {{- end }}
   - name: webhook-server
     port: {{ .Values.webhookConfig.servicePort }}
     protocol: TCP
-    targetPort: {{ .Values.webhookConfig.serverPort }}
+    targetPort: {{ tpl .Values.webhookConfig.serverPort . }}
