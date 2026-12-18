@@ -13,7 +13,7 @@ images:
   # The images in the Docker's Official Images program are (by design) rebuilt frequently.
   # For more details, refer to: https://github.com/distribution/distribution-library-image/issues/195#issuecomment-3850345955.
   # As a result, digest is used instead of tag to ensure reproducibility.
-  tag: 3.1.4@sha256:41d26afe8fcc6a4207477775043700b6a3af939268b9d5b44b8af9bd6aeef2c0
+  tag: 3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
   resourceId:
     version: 3.1.4
   labels:
