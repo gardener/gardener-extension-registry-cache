@@ -20,11 +20,18 @@ var (
 func init() {
 	var err error
 
-	imageVector, _, err = imagevector.Read([]byte(imagesYAML))
+	imageVector, err = readImageVector()
 	runtime.Must(err)
+}
 
-	imageVector, _, err = imagevector.WithEnvOverride(imageVector, nil, imagevector.OverrideEnv)
-	runtime.Must(err)
+func readImageVector() (imagevector.ImageVector, error) {
+	vector, _, err := imagevector.Read([]byte(imagesYAML))
+	if err != nil {
+		return nil, err
+	}
+
+	vector, _, err = imagevector.WithEnvOverride(vector, nil, imagevector.OverrideEnv)
+	return vector, err
 }
 
 // ImageVector is the image vector that contains all the needed images.
