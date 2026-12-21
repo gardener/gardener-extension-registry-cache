@@ -65,6 +65,16 @@ build:
         ldflags:
           - '{{.LD_FLAGS}}'
         main: ./cmd/gardener-extension-registry-cache-admission
+    - image: local-skaffold/gardener-extension-spegel-bootstrap
+      ko:
+        dependencies:
+          paths:
+            - cmd/gardener-extension-spegel-bootstrap
+            - cmd/gardener-extension-spegel-bootstrap/app
+            - VERSION
+        ldflags:
+          - '{{.LD_FLAGS}}'
+        main: ./cmd/gardener-extension-spegel-bootstrap
     - image: local-skaffold/gardener-extension-registry-cache-admission/charts/application
       custom:
         buildCommand: |
@@ -103,6 +113,7 @@ resourceSelector:
     - groupKind: Extension.operator.gardener.cloud
       image:
         - .spec.deployment.extension.helm.ociRepository.ref
+        - .spec.deployment.extension.values.imageVectorOverwrite.images.*.ref
         - .spec.deployment.admission.runtimeCluster.helm.ociRepository.ref
         - .spec.deployment.admission.virtualCluster.helm.ociRepository.ref
 profiles:

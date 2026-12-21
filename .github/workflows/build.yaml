@@ -99,6 +99,18 @@ jobs:
           - name: gardener-extension-registry-cache-admission
             oci-repository: gardener/extensions/registry-cache-admission
             target: registry-cache-admission
+          - name: gardener-extension-registry-cache-spegel-peers
+            oci-repository: gardener/extensions/registry-cache-spegel-peers
+            target: registry-cache-spegel-peers
+            ocm-labels:
+              - name: gardener.cloud/cve-categorisation
+                value:
+                  network_exposure: protected
+                  authentication_enforced: true
+                  user_interaction: end-user
+                  confidentiality_requirement: high
+                  integrity_requirement: high
+                  availability_requirement: low
     with:
       name: ${{ matrix.args.name }}
       version: ${{ needs.prepare.outputs.version }}
@@ -106,6 +118,7 @@ jobs:
       oci-registry: ${{ needs.prepare.outputs.oci-registry }}
       oci-repository: ${{ matrix.args.oci-repository }}
       oci-platforms: linux/amd64,linux/arm64
+      ocm-labels: ${{ toJSON(matrix.args.ocm-labels || fromJSON('[]')) }}
 
   helmcharts:
     name: Build Helmcharts

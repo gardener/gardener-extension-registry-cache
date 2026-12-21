@@ -4,6 +4,12 @@
 
 ---
 images:
+# Spegel bootstrap image, versioned with the extension
+- name: spegel-peers
+  sourceRepository: github.com/gardener/gardener-extension-registry-cache
+  repository: europe-docker.pkg.dev/gardener-project/releases/gardener/extensions/registry-cache-spegel-peers
+  resourceId:
+    name: gardener-extension-registry-cache-spegel-peers
 # registry cache StatefulSet
 - name: registry
   sourceRepository: github.com/distribution/distribution
