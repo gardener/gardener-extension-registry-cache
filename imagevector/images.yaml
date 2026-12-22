@@ -13,9 +13,9 @@ images:
   # The images in the Docker's Official Images program are (by design) rebuilt frequently.
   # For more details, refer to: https://github.com/distribution/distribution-library-image/issues/195#issuecomment-3850345955.
   # As a result, digest is used instead of tag to ensure reproducibility.
-  tag: 3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
+  tag: 3.1.5@sha256:4462e9291b968e7103f505f94c7613450e6939a5e74809470b3984353f116e8e
   resourceId:
-    version: 3.1.4
+    version: 3.1.5
   labels:
   - name: gardener.cloud/cve-categorisation
     value:
