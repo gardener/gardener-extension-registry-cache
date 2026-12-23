@@ -71,6 +71,15 @@
       automerge: false,
     },
     {
+      // Batch frequent gardener/cc-utils releases into a weekly automerged PR with a short bake window.
+      matchManagers: ['github-actions'],
+      matchPackageNames: ['gardener/cc-utils'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+      schedule: ['before 6am on Monday'],
+      minimumReleaseAge: '3 days',
+      automerge: true,
+    },
+    {
       groupName: 'gardener',
       matchPackageNames: [
         '/^(github\\.com\\/)?gardener\\/gardener(\\/.*)?$/',
