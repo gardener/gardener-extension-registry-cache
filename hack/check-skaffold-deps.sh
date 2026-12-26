@@ -20,6 +20,7 @@ function run() {
 
 run "skaffold.yaml" "gardener-extension-registry-cache"           "extension"
 run "skaffold.yaml" "gardener-extension-registry-cache-admission" "extension"
+run "skaffold.yaml" "gardener-extension-spegel-bootstrap"         "extension"
 
 if ! $success ; then
   exit 1

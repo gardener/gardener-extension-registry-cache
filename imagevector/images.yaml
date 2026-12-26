@@ -4,6 +4,12 @@
 
 ---
 images:
+# Spegel bootstrap image, versioned with the extension
+- name: spegel-peers
+  sourceRepository: github.com/gardener/gardener-extension-registry-cache
+  repository: europe-docker.pkg.dev/gardener-project/releases/gardener/extensions/registry-cache-spegel-peers
+  resourceId:
+    name: gardener-extension-registry-cache-spegel-peers
 # registry cache StatefulSet
 - name: registry
   sourceRepository: github.com/distribution/distribution
@@ -16,6 +22,23 @@ images:
   tag: 3.1.5@sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586
   resourceId:
     version: 3.1.5
+  labels:
+  - name: gardener.cloud/cve-categorisation
+    value:
+      network_exposure: protected
+      authentication_enforced: false
+      user_interaction: end-user
+      confidentiality_requirement: high
+      integrity_requirement: high
+      availability_requirement: low
+# Spegel node image
+- name: spegel
+  sourceRepository: github.com/spegel-org/spegel
+  repository: europe-docker.pkg.dev/gardener-project/releases/3rd/spegel-org/spegel
+  # Pin the complete mirrored index, including amd64 and arm64 images.
+  tag: v0.8.3@sha256:c89c82cf699e160fb027d83e00e81547b77cbf083d0f8877a6992ecad49da6f4
+  resourceId:
+    version: 0.8.3
   labels:
   - name: gardener.cloud/cve-categorisation
     value:

@@ -5,6 +5,11 @@ metadata:
 spec:
   deployment:
     extension:
+      values:
+        imageVectorOverwrite:
+          images:
+          - name: spegel-peers
+            ref: local-skaffold/gardener-extension-spegel-bootstrap
       helm:
         ociRepository:
           ref: local-skaffold/gardener-extension-registry-cache/charts/extension
