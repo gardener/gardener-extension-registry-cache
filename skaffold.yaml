@@ -45,6 +45,7 @@ build:
             - pkg/admission/validator/cache
             - pkg/admission/validator/helper
             - pkg/admission/validator/mirror
+            - pkg/admission/validator/spegel
             - pkg/apis/mirror
             - pkg/apis/mirror/install
             - pkg/apis/mirror/v1alpha1
@@ -54,6 +55,10 @@ build:
             - pkg/apis/registry/install
             - pkg/apis/registry/v1alpha3
             - pkg/apis/registry/validation
+            - pkg/apis/spegel
+            - pkg/apis/spegel/install
+            - pkg/apis/spegel/v1alpha1
+            - pkg/apis/spegel/validation
             - pkg/constants
             - pkg/utils/registry
             - VERSION
