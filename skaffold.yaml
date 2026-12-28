@@ -45,6 +45,7 @@ build:
             - pkg/admission/validator/cache
             - pkg/admission/validator/helper
             - pkg/admission/validator/mirror
+            - pkg/admission/validator/spegel
             - pkg/apis/mirror
             - pkg/apis/mirror/install
             - pkg/apis/mirror/v1alpha1
@@ -54,12 +55,26 @@ build:
             - pkg/apis/registry/install
             - pkg/apis/registry/v1alpha3
             - pkg/apis/registry/validation
+            - pkg/apis/spegel
+            - pkg/apis/spegel/install
+            - pkg/apis/spegel/v1alpha1
+            - pkg/apis/spegel/validation
             - pkg/constants
             - pkg/utils/registry
             - VERSION
         ldflags:
           - '{{.LD_FLAGS}}'
         main: ./cmd/gardener-extension-registry-cache-admission
+    - image: local-skaffold/gardener-extension-spegel-bootstrap
+      ko:
+        dependencies:
+          paths:
+            - cmd/gardener-extension-spegel-bootstrap
+            - cmd/gardener-extension-spegel-bootstrap/app
+            - VERSION
+        ldflags:
+          - '{{.LD_FLAGS}}'
+        main: ./cmd/gardener-extension-spegel-bootstrap
     - image: local-skaffold/gardener-extension-registry-cache-admission/charts/application
       custom:
         buildCommand: |
@@ -98,6 +113,7 @@ resourceSelector:
     - groupKind: Extension.operator.gardener.cloud
       image:
         - .spec.deployment.extension.helm.ociRepository.ref
+        - .spec.deployment.extension.values.imageVectorOverwrite.images.*.ref
         - .spec.deployment.admission.runtimeCluster.helm.ociRepository.ref
         - .spec.deployment.admission.virtualCluster.helm.ociRepository.ref
 profiles:
